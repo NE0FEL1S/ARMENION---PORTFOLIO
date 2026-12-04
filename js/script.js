@@ -198,7 +198,7 @@
      demo page, so none of it is needed here. What matters is the
      fragment shader, which is framework-agnostic.
 
-     It draws straight alpha onto a transparent canvas rather than
+     It draws premultiplied alpha onto a transparent canvas rather than
      baking in a paper colour, so the page's own background shows
      through and light and dark need no separate build.
      ----------------------------------------------------------------- */
@@ -260,15 +260,23 @@
       "  float topoLines = smoothstep(0.025, 0.0, wave) * u_topo;",
 
       "  float lines = clamp(gridLines + topoLines, 0.0, 1.0);",
-      "  gl_FragColor = vec4(u_ink, lines);",
+      /* premultiplied: the colour is scaled by its own alpha, so where there
+         are no lines the pixel is fully transparent black */
+      "  gl_FragColor = vec4(u_ink * lines, lines);",
       "}"
     ].join("\n");
 
-    /* premultipliedAlpha off so the shader can output straight alpha */
-    const gl = fieldCanvas.getContext("webgl", {
+    /* Premultiplied alpha, the WebGL default. Straight alpha relied on the
+       browser honouring premultipliedAlpha:false, and some GPU setups do not:
+       there the near-invisible white ink was added at full strength and the
+       whole canvas painted the dark theme white. Light mode hid the same bug,
+       because navy added to a white page is still white. */
+    const glOpts = {
       alpha: true, antialias: false, depth: false,
-      premultipliedAlpha: false, powerPreference: "low-power"
-    }) || fieldCanvas.getContext("experimental-webgl");
+      premultipliedAlpha: true, powerPreference: "low-power"
+    };
+    const gl = fieldCanvas.getContext("webgl", glOpts) ||
+               fieldCanvas.getContext("experimental-webgl", glOpts);
 
     if (gl) {
       function compile(type, src) {
