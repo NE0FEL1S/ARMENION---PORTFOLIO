@@ -167,10 +167,10 @@ the board's padding and gaps grew with them.
 
 ## Projects: the row under the tiles
 
-Two cards sit under the three project tiles, inside the same board.
+Two cards sit under the four project tiles, inside the same board.
 
 **How I know it works** carries the quality story — the QA internship and the
-QA lead role on Gourmet Gamble — and four practices applied across the three
+QA lead role on Gourmet Gamble — and four practices applied across the four
 projects. It ends in a rail of the artifacts: the thesis paper, the demo video
 and GitHub. Those links existed before but only inside the TIDE-Y modal, which
 meant a full undergraduate paper and a video of the robot were the hardest
@@ -197,16 +197,17 @@ span two, which is what gives the board its stagger:
 Each card is a link into the view it previews, so the board doubles as a second
 navigation. Below 1200px it drops to two columns and below 760px to one.
 
-**Projects deck.** The three thumbnails share one 6s animation, each with a
-negative delay a third of a cycle apart, and the animation is `paused` until the
-card is hovered or focused. Because hover only flips `animation-play-state`, the
-deck resumes where it stopped instead of snapping back to the first shot.
+**Projects deck.** The four thumbnails share one 8s animation, each with a
+negative delay a quarter of a cycle (2s) apart, and the animation is `paused`
+until the card is hovered or focused. Because hover only flips
+`animation-play-state`, the deck resumes where it stopped instead of snapping
+back to the first shot. Adding a fifth shot means a 10s cycle and new keyframes.
 
 The keyframes are pulled in two directions. The fade-out has to finish before
-33.3%, because the other two shots are parked on exactly 33.3% and 66.7% while
+25%, because the other three shots are parked on exactly 25%, 50% and 75% while
 paused — a crossfade still running there leaves a second shot half-visible at
-rest. But the fade-in has to start early, at 87%, or the outgoing shot is gone
-before the incoming one arrives and the deck dips to a third brightness
+rest. But the fade-in has to start early, at 90%, or the outgoing shot is gone
+before the incoming one arrives and the deck dips in brightness
 mid-handover. So: long fade in, short fade out. Both failure modes were found by
 sampling the cycle at 24 points and checking the brightest shot at each.
 
@@ -583,7 +584,7 @@ here so a later change does not undo them by accident.
    — three dots for Daily, two for Often — or a row says one thing and shows
    another. Grok is drawn as a glyph rather than a logo, because xAI publishes
    no openly licensed mark.
-3. **The three "what each project taught me" lines** are drafted, not dictated.
+3. **The four "what each project taught me" lines** are drafted, not dictated.
    They read as the author's own words and should be checked against what he
    would actually say.
 4. **Link previews reuse the profile photo.** For a richer card, add a 1200x630

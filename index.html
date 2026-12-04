@@ -258,15 +258,16 @@
               <span class="bento__icon"><i class="ph-bold ph-folder-open" aria-hidden="true"></i></span>
               <h2 class="bento__title">Projects</h2>
             </div>
-            <p class="bento__text">Two live web apps and a thesis, built and tested end to end.</p>
+            <p class="bento__text">Three live web apps and a thesis, built and tested end to end.</p>
             <p class="bento__hint"><i class="ph-bold ph-cursor-click" aria-hidden="true"></i> Hover to flip through</p>
           </div>
 
           <!-- the deck cycles only while the card is hovered or focused -->
           <div class="shots" aria-hidden="true">
-            <img class="shot" style="--i:0" src="assets/projects/sagip-pilipinas.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
-            <img class="shot" style="--i:1" src="assets/projects/gourmet-gamble.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
-            <img class="shot" style="--i:2" src="assets/projects/tide-y.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="shot" style="--i:0" src="assets/projects/dink-n-drive.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="shot" style="--i:1" src="assets/projects/sagip-pilipinas.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="shot" style="--i:2" src="assets/projects/gourmet-gamble.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="shot" style="--i:3" src="assets/projects/tide-y.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
           </div>
         </a>
 
@@ -404,11 +405,19 @@
     <section id="projects" class="section section--compact" aria-labelledby="projects-title" tabindex="-1">
       <p class="eyebrow eyebrow--plain">Projects</p>
       <h2 id="projects-title" class="section__title">Things I have designed, built and tested.</h2>
-      <p class="section__sub">Two live web apps and my undergraduate thesis. Open a card for the full story.</p>
+      <p class="section__sub">Three live web apps and my undergraduate thesis. Open a card for the full story.</p>
 
       <div class="pboard">
         <p class="pgrid__hint"><i class="ph-bold ph-hand-pointing" aria-hidden="true"></i> Click a card to open it</p>
         <div class="pgrid">
+          <button type="button" class="pcard reveal" data-modal="m-dink">
+            <img class="pcard__img" src="assets/projects/dink-n-drive.webp" width="960" height="540" loading="lazy" decoding="async" alt="" />
+            <span class="pcard__label">
+              <span class="tag tag--accent">Live</span>
+              <span class="pcard__title">Dink n' Drive</span>
+            </span>
+          </button>
+
           <button type="button" class="pcard reveal" data-modal="m-sagip">
             <img class="pcard__img" src="assets/projects/sagip-pilipinas.webp" width="960" height="540" loading="lazy" decoding="async" alt="" />
             <span class="pcard__label">
@@ -442,7 +451,7 @@
               <span class="pxcard__icon"><i class="ph-bold ph-shield-check" aria-hidden="true"></i></span>
               <h3 class="pxcard__title">How I know it works</h3>
             </div>
-            <p class="pxcard__lede">I tested all three myself. After a 240-hour QA internship and the QA lead role on Gourmet Gamble, testing is not a step I add at the end &mdash; it is how I build.</p>
+            <p class="pxcard__lede">I tested all four myself. After a 240-hour QA internship and the QA lead role on Gourmet Gamble, testing is not a step I add at the end &mdash; it is how I build.</p>
             <ul class="qalist">
               <li><i class="ph-bold ph-clipboard-text" aria-hidden="true"></i><span>Written test cases before a feature is trusted</span></li>
               <li><i class="ph-bold ph-devices" aria-hidden="true"></i><span>Cross-browser and real-device passes</span></li>
@@ -463,6 +472,10 @@
             </div>
             <ul class="learnlist">
               <li>
+                <span class="learn__name">Dink n' Drive</span>
+                <span class="learn__text">Rules belong in the database. Letting Postgres refuse an overlapping booking stopped double bookings that no front-end check could.</span>
+              </li>
+              <li>
                 <span class="learn__name">Sagip Pilipinas</span>
                 <span class="learn__text">Who may see what is a feature, not an afterthought. Settling the roles first saved rebuilding the dashboards around them later.</span>
               </li>
@@ -480,6 +493,30 @@
       </div>
     </section>
 
+    <dialog class="pmodal" id="m-dink" aria-labelledby="m-dink-title">
+      <div class="pmodal__inner">
+        <button type="button" class="pmodal__close" data-close aria-label="Close project details">
+          <i class="ph-bold ph-x" aria-hidden="true"></i>
+        </button>
+            <div class="pmodal__media">
+              <img src="assets/projects/dink-n-drive.webp" width="960" height="540" alt="The Dink n' Drive home page, with a Book now button, the court's hours and a pickleball paddle and ball." />
+            </div>
+        <div class="pmodal__body">
+          <div class="pmodal__head">
+            <span class="pcard__index">01</span>
+            <span class="tag tag--accent">Live</span>
+          </div>
+          <h3 class="pmodal__title" id="m-dink-title">Dink n' Drive</h3>
+          <p class="pmodal__text">A booking site for a pickleball court in Luyang, Cebu. Players book by the hour and pay with GCash without making an account, join open play sessions and share photos in a community feed. The owner runs payments, refunds and earnings from a dashboard. The database itself refuses an overlapping booking, and 288 Playwright tests run on iPhone, Android and desktop after every merge.</p>
+          <ul class="chips" aria-label="Details"><li class="chip">Next.js</li><li class="chip">TypeScript</li><li class="chip">Supabase</li><li class="chip">Playwright</li></ul>
+          <div class="card__links">
+              <a href="https://dink-n-drive.vercel.app" class="link-btn" target="_blank" rel="noopener noreferrer">Visit website <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="https://github.com/NE0FEL1S/dink-n-drive" class="link-btn link-btn--muted" target="_blank" rel="noopener noreferrer">View the code <i class="ph-bold ph-github-logo" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <dialog class="pmodal" id="m-sagip" aria-labelledby="m-sagip-title">
       <div class="pmodal__inner">
         <button type="button" class="pmodal__close" data-close aria-label="Close project details">
@@ -490,7 +527,7 @@
             </div>
         <div class="pmodal__body">
           <div class="pmodal__head">
-            <span class="pcard__index">01</span>
+            <span class="pcard__index">02</span>
             <span class="tag tag--accent">Live</span>
           </div>
           <h3 class="pmodal__title" id="m-sagip-title">Sagip Pilipinas</h3>
@@ -513,7 +550,7 @@
             </div>
         <div class="pmodal__body">
           <div class="pmodal__head">
-            <span class="pcard__index">02</span>
+            <span class="pcard__index">03</span>
             <span class="tag tag--accent">Live</span>
           </div>
           <h3 class="pmodal__title" id="m-gourmet-title">Gourmet Gamble</h3>
@@ -541,7 +578,7 @@
             </div>
         <div class="pmodal__body">
           <div class="pmodal__head">
-            <span class="pcard__index">03</span>
+            <span class="pcard__index">04</span>
             <span class="tag">Thesis</span>
           </div>
           <h3 class="pmodal__title" id="m-tidey-title">Project TIDE-Y</h3>
