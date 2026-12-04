@@ -408,64 +408,83 @@
      The poster image stands in for the YouTube player, so none of
      YouTube's scripts load unless a visitor actually asks to watch.
      ----------------------------------------------------------------- */
-  $$(".video-play").forEach(button => {
-    button.addEventListener("click", () => {
-      const holder = button.parentElement;
-      const id = button.dataset.video;
-      if (!id) return;
+  /* Delegated, because the project stage puts the poster back when the
+     visitor switches away, and a restored button has no listener of its own */
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".video-play");
+    if (!button) return;
+    const holder = button.parentElement;
+    const id = button.dataset.video;
+    if (!id) return;
 
-      const frame = document.createElement("iframe");
-      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
-                  "?autoplay=1&rel=0";
-      frame.title = button.dataset.title || "Video";
-      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; " +
-                    "gyroscope; picture-in-picture; web-share";
-      frame.allowFullscreen = true;
-      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
+                "?autoplay=1&rel=0";
+    frame.title = button.dataset.title || "Video";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; " +
+                  "gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
 
-      holder.innerHTML = "";
-      holder.appendChild(frame);
-      frame.focus();
-    });
+    holder.innerHTML = "";
+    holder.appendChild(frame);
+    frame.focus();
   });
 
   /* -----------------------------------------------------------------
-     8c. PROJECT DIALOGS
-     Each card opens a native <dialog>, which brings focus trapping,
-     Escape to close and a backdrop without any of it being hand-rolled.
+     8c. PROJECT STAGE (tabs)
+     The WAI-ARIA tabs pattern: one tab in the Tab order, arrow keys
+     and Home/End move between tabs and select as they go.
      ----------------------------------------------------------------- */
-  $$(".pcard[data-modal]").forEach(card => {
-    const dialog = document.getElementById(card.dataset.modal);
-    if (!dialog) return;
+  const ptabs = $$('.ptabs [role="tab"]');
 
-    card.addEventListener("click", () => {
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");   /* very old browsers */
+  if (ptabs.length) {
+    /* each video holder remembers its poster, so a playing video can be
+       stopped by putting the poster back */
+    const posters = new Map();
+    $$("[data-video-holder]").forEach(h => posters.set(h, h.innerHTML));
+
+    function selectTab(tab, moveFocus) {
+      if (tab.getAttribute("aria-selected") === "true") {
+        if (moveFocus) tab.focus();
+        return;
+      }
+      ptabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (!panel) return;
+        if (on) {
+          panel.hidden = false;
+          panel.classList.remove("is-entering");
+          void panel.offsetWidth;          /* restart the entrance animation */
+          panel.classList.add("is-entering");
+        } else {
+          panel.hidden = true;
+          panel.classList.remove("is-entering");
+          panel.querySelectorAll("[data-video-holder]").forEach(h => {
+            if (h.querySelector("iframe")) h.innerHTML = posters.get(h);
+          });
+        }
+      });
+      if (moveFocus) tab.focus();
+    }
+
+    ptabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => selectTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = ptabs[(i + 1) % ptabs.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = ptabs[(i - 1 + ptabs.length) % ptabs.length];
+        else if (e.key === "Home") next = ptabs[0];
+        else if (e.key === "End") next = ptabs[ptabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        selectTab(next, true);
+      });
     });
-  });
-
-  $$(".pmodal").forEach(dialog => {
-    const close = () => {
-      /* stop a playing video when the dialog is dismissed */
-      const frame = dialog.querySelector("iframe");
-      if (frame) frame.remove();
-      if (typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
-    };
-
-    dialog.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", close));
-
-    /* clicking the backdrop closes it; clicks inside the panel do not */
-    dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) close();
-    });
-
-    /* Escape fires the native cancel event, so tidy up the video there too */
-    dialog.addEventListener("close", () => {
-      const frame = dialog.querySelector("iframe");
-      if (frame) frame.remove();
-    });
-  });
+  }
 
   /* -----------------------------------------------------------------
      9. ACCESSIBILITY PANEL (text size / contrast / motion / underlines)

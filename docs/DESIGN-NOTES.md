@@ -31,10 +31,13 @@ reads on white (JavaScript, React).
 
 ## Demo video
 
-The TIDE-Y card shows a poster image with a play button. Clicking it swaps in a
+The TIDE-Y stage shows a poster image with a play button. Clicking it swaps in a
 `youtube-nocookie.com` iframe, so none of YouTube's scripts or cookies load
 unless a visitor asks to watch. The video id lives in one place, the
-`data-video` attribute on the play button in `index.html`.
+`data-video` attribute on the play button in `index.html`. The click handler is
+delegated to the document, because switching to another project tab puts the
+poster back (which stops the video) and a restored button has no listener of
+its own.
 
 
 ## About page layout
@@ -165,24 +168,36 @@ At 1892x940, without the footer:
 Projects had the most room to give back, so its tiles went from 4:3 to 5:4 and
 the board's padding and gaps grew with them.
 
-## Projects: the row under the tiles
+## Projects: the spotlight stage
 
-Two cards sit under the four project tiles, inside the same board.
+Not a carousel. Four tabs across the top keep every project in sight, and the
+chosen one gets the whole board: its live site in a browser frame with the
+phone view leaning on the corner, and beside it the brief, my part, what it
+taught me, three facts, and the links. Nothing moves unless the visitor asks.
 
-**How I know it works** carries the quality story — the QA internship and the
-QA lead role on Gourmet Gamble — and four practices applied across the four
-projects. It ends in a rail of the artifacts: the thesis paper, the demo video
-and GitHub. Those links existed before but only inside the TIDE-Y modal, which
-meant a full undergraduate paper and a video of the robot were the hardest
-things on the site to reach. They are on the page now.
+- **Tabs** follow the WAI-ARIA tabs pattern: one tab in the Tab order, arrow
+  keys and Home/End move and select. The selected tab is marked by an inset
+  orange ring (a shadow, so the size never changes) and a full-colour
+  thumbnail; the others are desaturated.
+- **The phone frames** are real 390px-wide captures of the live sites
+  (`assets/projects/*-phone.webp`). TIDE-Y has no site, so its frame holds the
+  demo video instead and there is no phone.
+- **The facts are only real ones.** Dink n' Drive's come from its README (288
+  end-to-end tests, about 540 database checks, three devices per run). The
+  others use plain facts — team size, role, stack — rather than invented
+  numbers. Roles as Arbien gave them: Dink n' Drive solo; Sagip Pilipinas
+  front end of the admin dashboard; Gourmet Gamble project manager and QA in a
+  team of four, plus some front end; TIDE-Y an equal share of a group thesis.
+- **Switching** restarts a short entrance: the media settles from 97.5% scale
+  and the story rises in on a 40ms stagger. Reduced motion skips it.
+- **Between 901 and 1180px** the sidebar still takes its 20rem, so the phone
+  and the tab thumbnails drop out and the story column gets more width. That
+  keeps the view on one screen down to 1024x768.
 
-**What each one taught me** is one line per project. Those lines are a draft
-written from what the modals already say, not something Arbien dictated —
-worth rereading before they go live.
-
-Together they take the view from 590px to 811px in an 856px viewport, so the
-page fills the screen with substance rather than padding. It fits from 1280px
-wide up.
+A full-page scroll-through preview was considered and dropped: the full pages
+of Sagip Pilipinas and Gourmet Gamble show a broken map embed, broken images
+and test data below the fold, which would be the wrong thing to put in front of
+a client.
 
 ## Home: the bento board
 
@@ -430,7 +445,7 @@ Every card that reacts to a pointer takes the same orange edge: a single pixel
 of `--accent-line` (`#F18A55`), a lighter orange than the brand `--accent`.
 Only the colour changes on hover, never the width, so nothing reflows.
 
-Five families carry it — the home bento cards, the project tiles, the service
+Five families carry it — the home bento cards, the project tabs, the service
 cards, the About skill cards, and the method stages. The stages are the odd one
 out: they have no border of their own, only an inset ring, so theirs is
 `inset 0 0 0 1px var(--accent-line)` instead.

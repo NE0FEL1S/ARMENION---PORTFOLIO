@@ -1527,40 +1527,19 @@ em { font-style: italic; }
 }
 
 /* ---------------------------------------------------------------
-   PROJECTS: four cards on one screen, details in a dialog
+   PROJECTS: a spotlight stage
+   Four tabs keep every project in sight; the chosen one gets the board:
+   its live site in a browser frame with the phone view leaning on it,
+   and beside that the brief, my part, the lesson and the facts.
+   Not a carousel on purpose: nothing moves unless the visitor asks.
    --------------------------------------------------------------- */
-/* straddles the board's top edge, centred, the way the reference does it */
-.pgrid__hint {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  gap: .45rem;
-  margin: 0;
-  padding: .4rem 1rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.pgrid__hint i { color: var(--accent-ink); font-size: 1.15em; }
-
-/* One board holding the tiles, matching the tray the FAQs and form sit on */
+/* The same tray the FAQs and the Services board sit on */
 .pboard {
-  /* must stay stretched: its grid uses 1fr columns, which have no intrinsic
-     width, so shrink-wrapping the board collapses the tiles to nothing */
+  /* must stay stretched: its grids use 1fr columns, which have no intrinsic
+     width, so shrink-wrapping the board collapses them to nothing */
   position: relative;
-  margin-top: 1rem;          /* room for the pill sitting on the top edge */
-  padding: clamp(1rem, 1.3vw, 1.3rem);
+  margin-top: .6rem;
+  padding: clamp(.8rem, 1.2vw, 1.2rem);
   border: 1px solid var(--tray-edge);
   border-radius: var(--radius-lg);
   background: linear-gradient(115deg, var(--card) 0%, var(--card) 38%, var(--blue-soft) 78%, var(--blue-soft-2) 100%);
@@ -1568,242 +1547,170 @@ em { font-style: italic; }
 }
 [data-theme="dark"] .pboard { box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
 
-/* Four tiles across, so the view stays one row and still fits the screen.
-   A fifth would wrap onto a second row and line up under the first. */
-.pgrid {
+/* ---- the tabs ---- */
+.ptabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 1.3vw, 1.3rem);
+  gap: clamp(.5rem, .8vw, .8rem);
+  margin-bottom: clamp(.6rem, 1vw, .9rem);
 }
-
-/* ---- the row under the tiles ---------------------------------------
-   Two cards: the quality story, and one line of what each project taught.
-   Same white-card language as the bento and the service cards, including
-   the orange hover edge. */
-.pextra {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(.8rem, 1.1vw, 1.1rem);
-  margin-top: clamp(.8rem, 1.1vw, 1.1rem);
-}
-.pxcard {
+.ptab {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
   min-width: 0;
-  padding: clamp(10px, 1.1vh, 14px) clamp(12px, 1.1vw, 17px);
+  min-height: 44px;
+  padding: .4rem .7rem .4rem .4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--navy);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1),
+              border-color .25s ease, box-shadow .25s ease;
+}
+.ptab:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.ptab__thumb {
+  flex: none;
+  width: 3.7rem;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  filter: saturate(.55);
+  opacity: .8;
+  transition: filter .25s ease, opacity .25s ease;
+}
+.ptab__text { display: grid; min-width: 0; }
+.ptab__index {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.ptab__name {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.25;
+}
+/* selected: an orange ring and the thumbnail in full colour. The ring is a
+   shadow, so selecting never changes the tab's size. */
+.ptab[aria-selected="true"] {
+  border-color: var(--accent-line);
+  box-shadow: inset 0 0 0 1px var(--accent-line), 0 10px 22px -16px var(--accent);
+}
+.ptab[aria-selected="true"] .ptab__index { color: var(--accent-ink); }
+.ptab[aria-selected="true"] .ptab__thumb,
+.ptab:hover .ptab__thumb { filter: none; opacity: 1; }
+
+/* ---- the stage ---- */
+.ppanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
+  padding: clamp(.9rem, 1.5vw, 1.5rem);
   border-radius: 20px;
   background: var(--card);
   border: 1px solid var(--line-strong);
   box-shadow: 0 1px 2px rgba(6, 12, 26, .04), 0 20px 44px -34px rgba(6, 12, 26, .45);
-  transition: transform .32s cubic-bezier(.34, 1.56, .64, 1),
-              box-shadow .32s cubic-bezier(.22, 1, .36, 1),
-              border-color .28s ease;
-}
-.pxcard:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-line);
-  box-shadow: var(--shadow-md);
-}
-.pxcard__head { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; }
-.pxcard__icon {
-  flex: none;
-  width: 1.9rem; height: 1.9rem;
-  display: grid; place-items: center;
-  border-radius: 10px;
-  background: var(--accent-tile);
-  color: var(--on-accent);
-  font-size: var(--fs-sm);
-  transition: transform .32s cubic-bezier(.34, 1.56, .64, 1);
-}
-.pxcard:hover .pxcard__icon { transform: rotate(-8deg) scale(1.08); }
-.pxcard__title {
-  margin: 0;
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--navy);
-  transition: color .28s ease;
-}
-.pxcard:hover .pxcard__title { color: var(--accent-ink); }
-.pxcard__lede {
-  margin: 0 0 .55rem;
-  font-size: var(--fs-2xs);
-  line-height: 1.45;
-  color: var(--muted);
 }
 
-.qalist { display: grid; gap: .26rem; margin: 0 0 .6rem; padding: 0; list-style: none; }
-.qalist li {
+/* the media: a browser window with the phone leaning on its corner. The
+   padding is the room the phone overhangs into. */
+.pshow {
+  position: relative;
+  padding: 0 14% 7% 0;
+}
+.pshow--solo { padding: 0; }
+
+.browser {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 26px 50px -30px rgba(6, 12, 26, .55);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.browser__bar {
   display: flex;
   align-items: center;
-  gap: .5rem;
-  padding: .26rem .5rem;
-  border-radius: 10px;
+  gap: .6rem;
+  padding: .4rem .7rem;
   background: var(--cream-2);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  font-size: var(--fs-2xs);
-  color: var(--navy);
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  border-bottom: 1px solid var(--border);
 }
-.qalist i { flex: none; color: var(--accent-ink); font-size: 1.05em; }
-.pxcard:hover .qalist li { transform: translateX(3px); box-shadow: inset 0 0 0 1px rgba(255, 122, 26, .3); }
-.pxcard:hover .qalist li:nth-child(2) { transition-delay: .04s; }
-.pxcard:hover .qalist li:nth-child(3) { transition-delay: .08s; }
-.pxcard:hover .qalist li:nth-child(4) { transition-delay: .12s; }
-
-/* the artifacts: a full paper and a demo video that were only reachable
-   from inside a modal before this */
-.pxcard__rail { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
-.pxcard__rail a {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  padding: .3rem .65rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--card);
-  font-size: .72rem;
-  font-weight: 700;
-  color: var(--navy);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color .25s ease, color .25s ease, transform .25s ease;
-}
-.pxcard__rail a i { color: var(--accent-ink); font-size: 1.05em; }
-.pxcard__rail a:hover { border-color: var(--accent-line); color: var(--accent-ink); transform: translateY(-2px); }
-
-.learnlist { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; align-content: space-between; flex: 1 1 auto; }
-.learnlist li {
-  display: grid;
-  gap: .1rem;
-  padding-left: .65rem;
-  border-left: 2px solid var(--accent-line);
-}
-.learn__name {
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-  color: var(--navy);
-}
-.learn__text { font-size: var(--fs-2xs); line-height: 1.4; color: var(--muted); }
-
-@media (max-width: 900px) {
-  .pextra { grid-template-columns: minmax(0, 1fr); }
-  /* sized for a fingertip rather than a cursor */
-  .pxcard__rail a { min-height: 44px; padding-inline: .9rem; }
-}
-
-[data-motion="reduced"] .pxcard:hover,
-[data-motion="reduced"] .pxcard:hover .pxcard__icon,
-[data-motion="reduced"] .pxcard:hover .qalist li,
-[data-motion="reduced"] .pxcard__rail a:hover { transform: none; }
-
-/* Each tile is the screenshot itself, with the project name laid over it. */
-.pcard {
-  position: relative;
+.browser__dots { display: flex; gap: .3rem; flex: none; }
+.browser__dots i { width: .5rem; height: .5rem; border-radius: 50%; background: #FF5F57; }
+.browser__dots i:nth-child(2) { background: #FEBC2E; }
+.browser__dots i:nth-child(3) { background: #28C840; }
+/* a block, not a flex row: text-overflow only trims the end of a line box,
+   so a long address loses its tail rather than both ends */
+.browser__url {
+  flex: 0 1 20rem;
   display: block;
-  aspect-ratio: 5 / 4;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  min-width: 0;
+  text-align: center;
+  margin-inline: auto;
+  padding: .12rem .8rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: .7rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser__url i { color: var(--accent-ink); margin-right: .35rem; vertical-align: -.1em; }
+/* a spacer the width of the dots, so the address sits truly centred */
+.browser__bar::after { content: ""; flex: none; width: 2.1rem; }
+.browser__view {
+  position: relative;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--cream-2);
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-  box-shadow: var(--shadow-sm);
-  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
 }
-.pcard:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-line);
-  box-shadow: var(--shadow-md);
-}
-
-.pcard__img {
+.browser__view img,
+.browser__view iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform .45s ease;
-}
-.pcard:hover .pcard__img { transform: scale(1.05); }
-
-/* the scrim keeps the white text legible whatever the screenshot underneath */
-.pcard__label {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .45rem;
-  padding: 2.6rem 1rem .9rem;
-  background: linear-gradient(to top,
-              rgba(10, 14, 26, .92) 0%,
-              rgba(10, 14, 26, .78) 38%,
-              rgba(10, 14, 26, 0) 100%);
-}
-.pcard__title {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: #fff;
-  line-height: var(--lh-tight);
-  letter-spacing: -.02em;
-}
-.pcard__label .tag {
-  background: rgba(255, 255, 255, .92);
-  color: #14203C;
-}
-
-
-
-/* ---- the details dialog ---- */
-.pmodal {
-  width: min(46rem, calc(100vw - 2rem));
-  max-height: calc(100vh - 3rem);
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--card);
-  color: var(--ink);
-  overflow: hidden;
-}
-.pmodal::backdrop { background: rgba(12, 16, 28, .62); }
-.pmodal__inner { position: relative; max-height: inherit; overflow-y: auto; }
-
-.pmodal__close {
-  position: absolute;
-  top: .8rem; right: .8rem;
-  z-index: 2;
-  width: 2.75rem; height: 2.75rem;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--navy);
-  font-size: var(--fs-base);
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-.pmodal__close:hover { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
-
-.pmodal__media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: var(--cream-2);
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-.pmodal__media img,
-.pmodal__media iframe {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
   border: 0;
   object-fit: cover;
   object-position: top center;
 }
+
+.phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  margin: 0;
+  padding: 4px;
+  border-radius: 20px;
+  background: #0E1220;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 24px 40px -18px rgba(6, 12, 26, .6);
+  transform: rotate(3deg);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.phone img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: top center;
+}
+.pshow:hover .browser { transform: translateY(-3px); }
+.pshow:hover .phone { transform: rotate(0deg) translateY(-8px); }
 
 /* click-to-play poster: the YouTube player only loads when asked for */
 .video-play {
@@ -1833,52 +1740,131 @@ em { font-style: italic; }
 .video-play:hover { background: rgba(12, 16, 28, .16); }
 .video-play:hover::before { transform: scale(1.08); }
 
-.pmodal__body { padding: clamp(1.2rem, 2.2vw, 1.8rem); }
-.pmodal__head {
+/* ---- the story beside it ---- */
+.pinfo {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: .5rem;
+  flex-direction: column;
+  gap: clamp(.45rem, .8vw, .7rem);
+  min-width: 0;
 }
-.pcard__index {
-  font-size: var(--fs-xl);
-  font-weight: 800;
-  color: var(--border-strong);
-  line-height: 1;
-}
-.pmodal__title { font-size: var(--fs-xl); margin-bottom: .4em; }
-.pmodal__text {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  line-height: 1.7;
-  margin-bottom: 1.1rem;
-}
-
-
-.card__links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: auto; }
-.link-btn {
+.pinfo__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.pinfo__role {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  min-height: 2.75rem;
-  padding: .45rem .95rem;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
+  gap: .3rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
-  text-decoration: none;
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  border: 2px solid var(--accent-fill);
-  transition: background .2s ease, color .2s ease;
+  color: var(--muted);
 }
-.link-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
-.link-btn--muted {
-  background: transparent;
+.pinfo__role i { color: var(--accent-ink); font-size: 1.1em; }
+.pinfo__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.psteps { display: grid; gap: clamp(.4rem, .7vw, .6rem); margin: 0; }
+.pstep { padding-left: .75rem; border-left: 2px solid var(--accent-line); }
+.pstep dt {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   color: var(--navy);
-  border-color: var(--border-strong);
 }
-.link-btn--muted:hover { background: var(--navy); border-color: var(--navy); color: var(--cream); }
+.pstep dt i { color: var(--accent-ink); font-size: 1.15em; }
+.pstep dd {
+  margin: .1rem 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* the facts: real numbers where there are some, plain facts where not */
+.pstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pstats li {
+  display: grid;
+  align-content: start;
+  gap: .05rem;
+  min-width: 0;
+  padding: .45rem .7rem;
+  border-radius: 12px;
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.pstats strong {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pstats span { font-size: .72rem; line-height: 1.3; color: var(--muted); }
+
+.pinfo__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .15rem; }
+
+/* ---- switching: the stage settles in, then the story follows ----
+   Only on a switch the visitor asked for, never on first load. */
+@keyframes pshow-in {
+  from { opacity: 0; transform: scale(.975); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pinfo-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.ppanel.is-entering .pshow { animation: pshow-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.ppanel.is-entering .pinfo > * { animation: pinfo-in .4s cubic-bezier(.22, 1, .36, 1) both; }
+.ppanel.is-entering .pinfo > :nth-child(2) { animation-delay: .04s; }
+.ppanel.is-entering .pinfo > :nth-child(3) { animation-delay: .08s; }
+.ppanel.is-entering .pinfo > :nth-child(4) { animation-delay: .12s; }
+.ppanel.is-entering .pinfo > :nth-child(5) { animation-delay: .16s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ppanel.is-entering .pshow, .ppanel.is-entering .pinfo > * { animation: none; }
+  .ptab:hover, .pshow:hover .browser { transform: none; }
+  .pshow:hover .phone { transform: rotate(3deg); }
+}
+[data-motion="reduced"] .ppanel.is-entering .pshow,
+[data-motion="reduced"] .ppanel.is-entering .pinfo > * { animation: none; }
+[data-motion="reduced"] .ptab:hover,
+[data-motion="reduced"] .pshow:hover .browser { transform: none; }
+[data-motion="reduced"] .pshow:hover .phone { transform: rotate(3deg); }
+
+/* A narrow desktop: the sidebar still takes its 20rem, so the stage gives the
+   story more of the width and lets the phone go. The tabs drop their
+   thumbnails so the names keep one line. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .ppanel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .pshow { padding: 0; }
+  .pshow .phone { display: none; }
+  .ptab { padding-left: .7rem; }
+  .ptab__thumb { display: none; }
+}
+
+/* below the one-screen width the stage stacks and the tabs go two by two */
+@media (max-width: 900px) {
+  .ptabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ppanel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ptab { padding-left: .7rem; }
+  .ptab__thumb { display: none; }
+  .pstats strong { font-size: var(--fs-base); }
+  .pstats li { padding: .45rem .55rem; }
+}
 
 /* ---------------------------------------------------------------
    9. METHOD PANEL (Build / Test / Ship)
@@ -2724,8 +2710,7 @@ em { font-style: italic; }
    restated at this specificity: `.js .reveal` is 0-2-0 and would otherwise
    replace the whole shorthand, leaving the hover on the reveal's slow ease.
    Opacity keeps the reveal's timing; transform and shadow get the card's. */
-.js .card,
-.js .pcard {
+.js .card {
   transition: opacity .6s ease,
               transform .32s cubic-bezier(.34, 1.56, .64, 1),
               box-shadow .32s cubic-bezier(.22, 1, .36, 1),
@@ -2771,14 +2756,6 @@ em { font-style: italic; }
   .step:not(:last-child)::before { display: none; }
 }
 
-/* the tiles are square-ish, so they fall to two across then one */
-@media (max-width: 900px) {
-  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .pgrid { grid-template-columns: minmax(0, 1fr); }
-  .pcard { aspect-ratio: 16 / 10; }
-}
 
 /* the two panels stack so each gets a full row */
 @media (max-width: 760px) {
@@ -3302,8 +3279,8 @@ em { font-style: italic; }
   /* A tap fires :hover and it sticks until the next tap somewhere else, so
      without this a card stays lifted with an orange edge long after you have
      moved on. Everything that moves or recolours on hover is reset. */
-  .bento__card:hover, .card:hover, .pcard:hover, .scard:hover,
-  .step:hover, .pxcard:hover {
+  .bento__card:hover, .card:hover, .scard:hover,
+  .step:hover {
     transform: none;
     border-color: var(--line-strong);
     box-shadow: 0 1px 2px rgba(6, 12, 26, .04), 0 24px 50px -36px rgba(6, 12, 26, .45);
@@ -3318,14 +3295,14 @@ em { font-style: italic; }
   .step:hover .step__icon i, .step:hover .step__num, .step:hover .chip,
   .scard:hover .scard__icon, .scard:hover .scard__row,
   .scard:hover .scard__logo, .scard:hover .scard__glyph,
-  .pxcard:hover .pxcard__icon, .pxcard:hover .qalist li,
   .fnode:hover .fnode__icon, .fnode:hover .fnode__icon i,
-  .pcard:hover .pcard__img {
+  .ptab:hover, .pshow:hover .browser {
     transform: none;
   }
+  .pshow:hover .phone { transform: rotate(3deg); }
+  .ptab:not([aria-selected="true"]):hover { border-color: var(--line-strong); }
   .bento__card:hover .bento__title, .card--service:hover .card__title,
-  .step:hover .step__title, .scard:hover .scard__title,
-  .pxcard:hover .pxcard__title { color: var(--navy); }
+  .step:hover .step__title, .scard:hover .scard__title { color: var(--navy); }
 
   .bento__card:hover .srow i { background: transparent; color: var(--accent-ink); }
 
