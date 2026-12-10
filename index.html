@@ -265,8 +265,8 @@
           <!-- the deck cycles only while the card is hovered or focused -->
           <div class="shots" aria-hidden="true">
             <img class="shot" style="--i:0" src="assets/projects/dink-n-drive.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
-            <img class="shot" style="--i:1" src="assets/projects/sagip-pilipinas.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
-            <img class="shot" style="--i:2" src="assets/projects/gourmet-gamble.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="shot" style="--i:1" src="assets/projects/gourmet-gamble.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="shot" style="--i:2" src="assets/projects/sagip-pilipinas.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
             <img class="shot" style="--i:3" src="assets/projects/tide-y.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
           </div>
         </a>
@@ -420,18 +420,18 @@
               <span class="ptab__name">Dink n' Drive</span>
             </span>
           </button>
-          <button type="button" class="ptab" role="tab" id="ptab-sagip" aria-controls="ppanel-sagip" aria-selected="false" tabindex="-1">
-            <img class="ptab__thumb" src="assets/projects/sagip-pilipinas.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
-            <span class="ptab__text">
-              <span class="ptab__index">02</span>
-              <span class="ptab__name">Sagip Pilipinas</span>
-            </span>
-          </button>
           <button type="button" class="ptab" role="tab" id="ptab-gourmet" aria-controls="ppanel-gourmet" aria-selected="false" tabindex="-1">
             <img class="ptab__thumb" src="assets/projects/gourmet-gamble.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
             <span class="ptab__text">
-              <span class="ptab__index">03</span>
+              <span class="ptab__index">02</span>
               <span class="ptab__name">Gourmet Gamble</span>
+            </span>
+          </button>
+          <button type="button" class="ptab" role="tab" id="ptab-sagip" aria-controls="ppanel-sagip" aria-selected="false" tabindex="-1">
+            <img class="ptab__thumb" src="assets/projects/sagip-pilipinas.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
+            <span class="ptab__text">
+              <span class="ptab__index">03</span>
+              <span class="ptab__name">Sagip Pilipinas</span>
             </span>
           </button>
           <button type="button" class="ptab" role="tab" id="ptab-tidey" aria-controls="ppanel-tidey" aria-selected="false" tabindex="-1">
@@ -492,53 +492,6 @@
         </div>
 
         <!-- 02 -->
-        <div class="ppanel" role="tabpanel" id="ppanel-sagip" aria-labelledby="ptab-sagip" tabindex="0" hidden>
-          <div class="pshow">
-            <figure class="browser">
-              <div class="browser__bar" aria-hidden="true">
-                <span class="browser__dots"><i></i><i></i><i></i></span>
-                <span class="browser__url"><i class="ph-bold ph-lock-simple"></i>sagip-pilipinas.vercel.app</span>
-              </div>
-              <div class="browser__view">
-                <img src="assets/projects/sagip-pilipinas.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Sagip Pilipinas home page on a laptop, showing a relief appeal over photographs of volunteers." />
-              </div>
-            </figure>
-            <figure class="phone">
-              <img src="assets/projects/sagip-pilipinas-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The same page on a phone, with the appeal and a Donate button." />
-            </figure>
-          </div>
-          <div class="pinfo">
-            <div class="pinfo__meta">
-              <span class="tag tag--accent">Live</span>
-              <span class="pinfo__role"><i class="ph-bold ph-users-three" aria-hidden="true"></i> Team project</span>
-            </div>
-            <h3 class="pinfo__title">Sagip Pilipinas</h3>
-            <dl class="psteps">
-              <div class="pstep">
-                <dt><i class="ph-bold ph-target" aria-hidden="true"></i> The brief</dt>
-                <dd>Let anyone report a calamity in their area, so volunteer groups can organise around it and send relief where it is actually needed.</dd>
-              </div>
-              <div class="pstep">
-                <dt><i class="ph-bold ph-hammer" aria-hidden="true"></i> My part</dt>
-                <dd>The front end of the admin side: user management and the dashboards that monitor activity across the system.</dd>
-              </div>
-              <div class="pstep">
-                <dt><i class="ph-bold ph-lightbulb" aria-hidden="true"></i> What it taught me</dt>
-                <dd>Who may see what is a feature, not an afterthought. Settling the roles first saved rebuilding the dashboards around them later.</dd>
-              </div>
-            </dl>
-            <ul class="pstats" aria-label="At a glance">
-              <li><strong>Admin</strong><span>dashboard I built</span></li>
-              <li><strong>Next.js</strong><span>with TypeScript</span></li>
-              <li><strong>Firebase</strong><span>behind it</span></li>
-            </ul>
-            <div class="pinfo__actions">
-              <a href="https://sagip-pilipinas.vercel.app/" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Visit the site <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 -->
         <div class="ppanel" role="tabpanel" id="ppanel-gourmet" aria-labelledby="ptab-gourmet" tabindex="0" hidden>
           <div class="pshow">
             <figure class="browser">
@@ -581,6 +534,53 @@
             </ul>
             <div class="pinfo__actions">
               <a href="https://gourmet-gamble.vercel.app/" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Visit the site <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="ppanel" role="tabpanel" id="ppanel-sagip" aria-labelledby="ptab-sagip" tabindex="0" hidden>
+          <div class="pshow">
+            <figure class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url"><i class="ph-bold ph-lock-simple"></i>sagip-pilipinas.vercel.app</span>
+              </div>
+              <div class="browser__view">
+                <img src="assets/projects/sagip-pilipinas.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Sagip Pilipinas home page on a laptop, showing a relief appeal over photographs of volunteers." />
+              </div>
+            </figure>
+            <figure class="phone">
+              <img src="assets/projects/sagip-pilipinas-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The same page on a phone, with the appeal and a Donate button." />
+            </figure>
+          </div>
+          <div class="pinfo">
+            <div class="pinfo__meta">
+              <span class="tag tag--accent">Live</span>
+              <span class="pinfo__role"><i class="ph-bold ph-users-three" aria-hidden="true"></i> Team project</span>
+            </div>
+            <h3 class="pinfo__title">Sagip Pilipinas</h3>
+            <dl class="psteps">
+              <div class="pstep">
+                <dt><i class="ph-bold ph-target" aria-hidden="true"></i> The brief</dt>
+                <dd>Let anyone report a calamity in their area, so volunteer groups can organise around it and send relief where it is actually needed.</dd>
+              </div>
+              <div class="pstep">
+                <dt><i class="ph-bold ph-hammer" aria-hidden="true"></i> My part</dt>
+                <dd>The front end of the admin side: user management and the dashboards that monitor activity across the system.</dd>
+              </div>
+              <div class="pstep">
+                <dt><i class="ph-bold ph-lightbulb" aria-hidden="true"></i> What it taught me</dt>
+                <dd>Who may see what is a feature, not an afterthought. Settling the roles first saved rebuilding the dashboards around them later.</dd>
+              </div>
+            </dl>
+            <ul class="pstats" aria-label="At a glance">
+              <li><strong>Admin</strong><span>dashboard I built</span></li>
+              <li><strong>Next.js</strong><span>with TypeScript</span></li>
+              <li><strong>Firebase</strong><span>behind it</span></li>
+            </ul>
+            <div class="pinfo__actions">
+              <a href="https://sagip-pilipinas.vercel.app/" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Visit the site <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
