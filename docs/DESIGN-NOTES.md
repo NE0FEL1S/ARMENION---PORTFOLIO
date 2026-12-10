@@ -170,7 +170,7 @@ the board's padding and gaps grew with them.
 
 ## Projects: the spotlight stage
 
-Not a carousel. Four tabs across the top keep every project in sight, and the
+Not a carousel. Three tabs across the top keep every project in sight, and the
 chosen one gets the whole board: its live site in a browser frame with the
 phone view leaning on the corner, and beside it the brief, my part, what it
 taught me, three facts, and the links. Nothing moves unless the visitor asks.
@@ -185,19 +185,17 @@ taught me, three facts, and the links. Nothing moves unless the visitor asks.
 - **The facts are only real ones.** Dink n' Drive's come from its README (288
   end-to-end tests, about 540 database checks, three devices per run). The
   others use plain facts — team size, role, stack — rather than invented
-  numbers. Roles as Arbien gave them: Dink n' Drive solo; Sagip Pilipinas
-  front end of the admin dashboard; Gourmet Gamble project manager and QA in a
-  team of four, plus some front end; TIDE-Y an equal share of a group thesis.
+  numbers. Roles as Arbien gave them: Dink n' Drive solo; Gourmet Gamble
+  project manager and QA in a team of four, plus some front end; TIDE-Y an equal share of a group thesis.
 - **Switching** restarts a short entrance: the media settles from 97.5% scale
   and the story rises in on a 40ms stagger. Reduced motion skips it.
 - **Between 901 and 1180px** the sidebar still takes its 20rem, so the phone
   and the tab thumbnails drop out and the story column gets more width. That
   keeps the view on one screen down to 1024x768.
 
-A full-page scroll-through preview was considered and dropped: the full pages
-of Sagip Pilipinas and Gourmet Gamble show a broken map embed, broken images
-and test data below the fold, which would be the wrong thing to put in front of
-a client.
+Sagip Pilipinas was removed in December 2026: its Google Maps project had been
+deleted and its photo storage closed, so the live site's main feature no longer
+worked and only the account owner could bring it back.
 
 ## Home: the bento board
 
@@ -212,16 +210,16 @@ span two, which is what gives the board its stagger:
 Each card is a link into the view it previews, so the board doubles as a second
 navigation. Below 1200px it drops to two columns and below 760px to one.
 
-**Projects deck.** The four thumbnails share one 8s animation, each with a
-negative delay a quarter of a cycle (2s) apart, and the animation is `paused`
+**Projects deck.** The three thumbnails share one 6s animation, each with a
+negative delay a third of a cycle (2s) apart, and the animation is `paused`
 until the card is hovered or focused. Because hover only flips
 `animation-play-state`, the deck resumes where it stopped instead of snapping
-back to the first shot. Adding a fifth shot means a 10s cycle and new keyframes.
+back to the first shot. Adding a fourth shot means an 8s cycle and new keyframes.
 
 The keyframes are pulled in two directions. The fade-out has to finish before
-25%, because the other three shots are parked on exactly 25%, 50% and 75% while
+33.3%, because the other two shots are parked on exactly 33.3% and 66.7% while
 paused — a crossfade still running there leaves a second shot half-visible at
-rest. But the fade-in has to start early, at 90%, or the outgoing shot is gone
+rest. But the fade-in has to start early, at 87%, or the outgoing shot is gone
 before the incoming one arrives and the deck dips in brightness
 mid-handover. So: long fade in, short fade out. Both failure modes were found by
 sampling the cycle at 24 points and checking the brightest shot at each.
@@ -599,7 +597,7 @@ here so a later change does not undo them by accident.
    — three dots for Daily, two for Often — or a row says one thing and shows
    another. Grok is drawn as a glyph rather than a logo, because xAI publishes
    no openly licensed mark.
-3. **The four "what each project taught me" lines** are drafted, not dictated.
+3. **The three "what each project taught me" lines** are drafted, not dictated.
    They read as the author's own words and should be checked against what he
    would actually say.
 4. **Link previews reuse the profile photo.** For a richer card, add a 1200x630

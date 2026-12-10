@@ -931,22 +931,22 @@ em { font-style: italic; }
   width: 100%; height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: shot-cycle 8s linear infinite paused;
+  animation: shot-cycle 6s linear infinite paused;
   animation-delay: calc(var(--i) * -2s);
 }
 .shot:first-child { opacity: 1; }   /* the no-animation fallback */
 .bento__card:hover .shot,
 .bento__card:focus-visible .shot { animation-play-state: running; }
-/* Four shots, 2s each, so an 8s cycle. Two constraints pull against each
-   other here. The fade-out has to finish before 25%, because the other three
-   shots are parked on exactly 25%, 50% and 75% while the deck is paused and a
+/* Three shots, 2s each, so a 6s cycle. Two constraints pull against each
+   other here. The fade-out has to finish before 33.3%, because the other two
+   shots are parked on exactly 33.3% and 66.7% while the deck is paused and a
    crossfade still running there would leave a second shot half-visible at
-   rest. But the fade-in has to start early enough — 90%, well before its own
+   rest. But the fade-in has to start early enough — 87%, well before its own
    turn — or the outgoing shot is gone before the incoming one has arrived and
    the deck dips in brightness mid-handover. Long fade in, short fade out. */
 @keyframes shot-cycle {
-  0%, 19%  { opacity: 1; }
-  24%, 90% { opacity: 0; }
+  0%, 25%  { opacity: 1; }
+  32%, 87% { opacity: 0; }
   100%     { opacity: 1; }
 }
 
@@ -1550,7 +1550,7 @@ em { font-style: italic; }
 /* ---- the tabs ---- */
 .ptabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.5rem, .8vw, .8rem);
   margin-bottom: clamp(.6rem, 1vw, .9rem);
 }
@@ -1854,9 +1854,8 @@ em { font-style: italic; }
   .ptab__thumb { display: none; }
 }
 
-/* below the one-screen width the stage stacks and the tabs go two by two */
+/* below the one-screen width the stage stacks; three tabs still fit one row */
 @media (max-width: 900px) {
-  .ptabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ppanel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -1864,6 +1863,12 @@ em { font-style: italic; }
   .ptab__thumb { display: none; }
   .pstats strong { font-size: var(--fs-base); }
   .pstats li { padding: .45rem .55rem; }
+}
+/* the smallest phones: three names still have to fit across */
+@media (max-width: 360px) {
+  .ptabs { gap: .35rem; }
+  .ptab { padding: .4rem .35rem; }
+  .ptab__name { font-size: .74rem; }
 }
 
 /* ---------------------------------------------------------------
