@@ -616,7 +616,22 @@ em { font-style: italic; }
   padding-top: clamp(.9rem, 1.3vw, 1.3rem);
   padding-bottom: clamp(.9rem, 1.3vw, 1.3rem);
 }
-.hero__copy .eyebrow { margin-bottom: .3rem; }
+/* The first line an employer reads: what is on offer, when and where. Each
+   part stays whole and carries its own dot on the left; the row is pulled out
+   by that same width and clipped, so whichever part starts a line loses its
+   dot and a wrap never leaves one dangling. */
+.avail {
+  margin: 0 0 .35rem;
+  overflow: hidden;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent-ink);
+}
+.avail__row { display: flex; flex-wrap: wrap; margin-left: -.9rem; }
+.avail__row > span { position: relative; padding-left: .9rem; white-space: nowrap; }
+.avail__row > span::before { content: "\00B7"; position: absolute; left: .34rem; }
+.avail i { margin-right: .2rem; font-size: .6em; vertical-align: .15em; color: #15803D; }
 
 .eyebrow {
   display: inline-flex;
@@ -1764,6 +1779,28 @@ em { font-style: italic; }
   letter-spacing: -.025em;
 }
 
+/* the stack, first thing after the name. Plain labels, not buttons: quieter
+   than the facts below so the two rows never compete. */
+.pstack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pstack li {
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--navy);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+[data-theme="dark"] .pstack li { box-shadow: inset 0 0 0 1px var(--line-strong); }
+
 .psteps { display: grid; gap: clamp(.4rem, .7vw, .6rem); margin: 0; }
 .pstep { padding-left: .75rem; border-left: 2px solid var(--accent-line); }
 .pstep dt {
@@ -1831,6 +1868,7 @@ em { font-style: italic; }
 .ppanel.is-entering .pinfo > :nth-child(3) { animation-delay: .08s; }
 .ppanel.is-entering .pinfo > :nth-child(4) { animation-delay: .12s; }
 .ppanel.is-entering .pinfo > :nth-child(5) { animation-delay: .16s; }
+.ppanel.is-entering .pinfo > :nth-child(6) { animation-delay: .2s; }
 
 @media (prefers-reduced-motion: reduce) {
   .ppanel.is-entering .pshow, .ppanel.is-entering .pinfo > * { animation: none; }
@@ -1843,11 +1881,17 @@ em { font-style: italic; }
 [data-motion="reduced"] .pshow:hover .browser { transform: none; }
 [data-motion="reduced"] .pshow:hover .phone { transform: rotate(3deg); }
 
+/* Mid-size laptops: the story column wraps the most here, and the pictures
+   have height to spare, so it takes more of the width to stay on one screen. */
+@media (min-width: 1181px) and (max-width: 1535px) {
+  .ppanel { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); }
+}
+
 /* A narrow desktop: the sidebar still takes its 20rem, so the stage gives the
    story more of the width and lets the phone go. The tabs drop their
    thumbnails so the names keep one line. */
 @media (min-width: 901px) and (max-width: 1180px) {
-  .ppanel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .ppanel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .pshow { padding: 0; }
   .pshow .phone { display: none; }
   .ptab { padding-left: .7rem; }

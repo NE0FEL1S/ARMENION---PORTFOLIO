@@ -179,6 +179,10 @@ taught me, three facts, and the links. Nothing moves unless the visitor asks.
   keys and Home/End move and select. The selected tab is marked by an inset
   orange ring (a shadow, so the size never changes) and a full-colour
   thumbnail; the others are desaturated.
+- **The stack row** sits straight under the name because it is the first thing
+  an employer filters on. Each list comes from that project's own code (for
+  TIDE-Y, its paper), so only name a tool the project really uses. Stripe is in
+  the headline but on no project: that work is under a confidentiality clause.
 - **The phone frames** are real 390px-wide captures of the live sites
   (`assets/projects/*-phone.webp`). TIDE-Y has no site, so its frame holds the
   demo video instead and there is no phone.
